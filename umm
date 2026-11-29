@@ -1,0 +1,54 @@
+#include <stdio.h>
+
+void binsearch(int[], int);
+
+int main()
+{
+    int i, arr[20], n;
+
+    printf("Enter number of array elements:\n");
+    scanf("%d", &n);
+
+    printf("Enter array elements in sorted order:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    binsearch(arr, n);
+
+    return 0;
+}
+
+void binsearch(int arr[], int n)
+{
+    int low, high, mid, num;
+
+    printf("Enter searching element:\n");
+    scanf("%d", &num);
+
+    low = 0;
+    high = n - 1;
+
+    while (low <= high)
+    {
+        mid = (low + high) / 2;
+
+        if (arr[mid] == num)
+        {
+            printf("Element %d is found at position = %d", num, mid + 1);
+            return;
+        }
+        else if (arr[mid] < num)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    printf("Element is not found");
+}
