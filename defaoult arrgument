@@ -1,0 +1,28 @@
+#include <iostream>
+using namespace std;
+class calculator
+{
+public:
+    int add(int a, int b = 7)
+    {
+        return a + b;
+    }
+    int multiple(int a, int b)
+    {
+        return a * b;
+    }
+    int square(int x)
+    {
+        return x * x;
+    }
+};
+
+int main()
+{
+    calculator c;
+    cout << c.add(2) << endl;
+    cout << c.multiple(9, 4) << endl;
+    cout << c.square(8) << endl;
+
+    return 0;
+}
