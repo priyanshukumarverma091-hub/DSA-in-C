@@ -1,0 +1,20 @@
+#include <iostream>
+using namespace std;
+class student
+{
+public:
+    student()
+    {
+        cout << "consructor called" << endl;
+    }
+    ~student()
+    {
+        cout << "distructor called" << endl;
+    }
+};
+int main()
+{
+    student s;
+    cout << " main function " << endl;
+    return 0;
+}
