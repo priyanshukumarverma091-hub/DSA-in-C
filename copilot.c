@@ -55,3 +55,4 @@ int main() {
         }
     }
 }
+pura code nahi hai aahi se dekh ke karna 
