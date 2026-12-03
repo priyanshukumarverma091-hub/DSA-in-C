@@ -1,5 +1,5 @@
 #include <stdio.h>
-#define SIZE 5
+#define SIZE 100
 
 int stack[SIZE], top = -1;
 
@@ -33,7 +33,9 @@ void display() {
 }
 
 int main() {
-    int choice, value;
+    int choice, value,size ;
+    printf("enter size of array /n");
+    scanf("%d",&size);
     while (1) {
         printf("\n1. Push\n2. Pop\n3. Display\n4. Exit\n");
         scanf("%d", &choice);
