@@ -1,0 +1,79 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+
+    Node(int val) {
+        data = val;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+class BST {
+private:
+    Node* root;
+
+    Node* insertRec(Node* node, int val) {
+        if (node == nullptr) {
+            return new Node(val);
+        }
+        if (val < node->data) {
+            node->left = insertRec(node->left, val);
+        } else if (val > node->data) {
+            node->right = insertRec(node->right, val);
+        }
+        return node;
+    }
+
+    bool searchRec(Node* node, int key) {
+        if (node == nullptr) return false;
+        if (node->data == key) return true;
+        if (key < node->data) return searchRec(node->left, key);
+        return searchRec(node->right, key);
+    }
+
+    void inorderRec(Node* node) {
+        if (node == nullptr) return;
+        inorderRec(node->left);
+        cout << node->data << " ";
+        inorderRec(node->right);
+    }
+
+public:
+    BST() {
+        root = nullptr;
+    }
+
+    void insert(int val) {
+        root = insertRec(root, val);
+    }
+
+    bool search(int key) {
+        return searchRec(root, key);
+    }
+
+    void displayInorder() {
+        inorderRec(root);
+        cout << "\n";
+    }
+};
+
+int main() {
+    BST tree;
+    int values[] = {50, 30, 70, 20, 40, 60, 80};
+    for (int v : values) {
+        tree.insert(v);
+    }
+
+    cout << "Inorder Traversal (Sorted): ";
+    tree.displayInorder();
+
+    int target = 60;
+    cout << "Search " << target << ": " << (tree.search(target) ? "Found" : "Not Found") << "\n";
+
+    return 0;
+}
