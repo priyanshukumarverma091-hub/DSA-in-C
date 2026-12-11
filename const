@@ -5,7 +5,7 @@ class student
     const int roll;
 
 public:
-    student(int r) : roll
+    student(int r) : roll(r)
     {
         }
     void display()
