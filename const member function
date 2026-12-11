@@ -8,7 +8,7 @@ int roll;
   {
     roll = r;
   }
-  void display()
+  void display() const
   {
     cout<<"Roll no : "<<roll<<endl;
   }
