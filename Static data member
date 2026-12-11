@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+class student
+{
+    static int count;
+
+public:
+    student()
+    {
+        count++;
+    }
+    void display()
+    {
+        cout << "student : " << count << endl;
+    }
+};
+
+int student ::count = 0;
+
+int main()
+{
+    student s1;
+    student s2;
+    student s3;
+    student s4;
+    student s5;
+    student s6;
+    student s7;
+
+    s1.display();
+    return 0 ;
+}
