@@ -1,0 +1,92 @@
+#include <stdio.h>
+#define size 4
+int queue[size];
+int r = -1;
+int f = -1;
+
+void enqueue()
+{
+    int value;
+    if (r == size - 1)
+    {
+        printf("queue is overflow\n");
+    }
+    else
+    {
+        if (f == -1)
+        {
+            f = 0;
+        }
+        printf("enter value : ");
+        scanf("%d", &value);
+        r++;
+        queue[r] = value;
+        printf("%d is inserted into the queue\n", value);
+    }
+}
+
+void dequeue()
+{
+    if (f == -1 || f > r)
+    {
+        printf("queue is empty\n");
+    }
+    else
+    {
+        printf("%d is deleted from the queue\n", queue[f]);
+        f++;
+    }
+}
+
+void display()
+{
+    int i;
+    if (f == -1 || f > r)
+    {
+        printf("queue is empty");
+    }
+    else
+    {
+        printf("queue element \n");
+        for (i = f; i <= r; i++)
+        {
+            printf("%d\n", queue[i]);
+        }
+        printf("\n");
+    }
+}
+int main()
+{
+    int choice;
+    while (1)
+    {
+        printf("--------queue menu---------\n");
+        printf("1. Enqueue\n");
+        printf("2. Dequeue\n");
+        printf("3. Display\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice : \n");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            enqueue();
+            break;
+        case 2:
+            dequeue();
+            break;
+        case 3:
+            display();
+            break;
+        case 4:
+            printf("exit");
+            return 0;
+
+        default:
+            printf("invalid choice");
+        }
+    }
+    return 0;
+}
