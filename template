@@ -1,0 +1,16 @@
+#include <iostream>
+using namespace std;
+
+template <class t>
+t add(ta, tb)
+{
+    return a + b;
+}
+
+int main()
+{
+    cout << "interger addition : " <<add(19,29)<<endl;
+    cout<<" float addtion ' "<<add(10.2,8.9)
+
+    return 0;
+}
